@@ -1,0 +1,39 @@
+<!--
+  about-panel.html
+  About Panel Component for the Conduit MCP Plugin UI.
+
+  Displays plugin information, credits, version, and usage instructions.
+  This panel is shown in the "About" tab.
+
+  Structure:
+    - Main container: #content-about.tab-content
+    - About section: plugin description and credits
+    - Version display
+    - Usage instructions: ordered list
+
+  @component AboutPanel
+-->
+
+<div id="content-about" class="tab-content">
+  <div class="section">
+    <!-- About section: plugin description and credits -->
+    <p>
+      This plugin allows Legion AI to communicate with Figma, enabling
+      AI-assisted design operations. Based on work by
+      <a
+        class="link"
+        onclick="window.open(`https://github.com/sonnylazuardi`, '_blank')"
+        >Sonny</a
+      >
+    </p>
+    <!-- Version display -->
+    <p>Version: 0.5.3</p>
+
+    <!-- Usage instructions section -->
+    <h2>How to Use</h2>
+    <ol>
+      <li>Make sure the MCP server is running in the Legion AI</li>
+      <li>Once connected, you can interact with Figma through Legion AI</li>
+    </ol>
+  </div>
+</div>

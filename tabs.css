@@ -1,0 +1,87 @@
+/**
+ * tabs.css
+ * Styles for tab navigation UI, including color variables, tab container, and tab content.
+ * Supports both dark and light themes.
+ *
+ * Sections:
+ * - Tab color variables (dark & light)
+ * - Tabs container
+ * - Tab and active tab styles
+ * - Tab content display
+ */
+
+/* =========================
+   Tab Color Variables: Dark Mode (Default)
+   ========================= */
+:root {
+  --tab-border-color: #333333;         /* Border color for tabs */
+  --tab-text-color: #8C8C8C;           /* Inactive tab text */
+  --tab-active-text: #FFFFFF;           /* Active tab text */
+  --tab-active-border: #FFFFFF;         /* Active tab border */
+  --tab-active-bg: #1a1a1a;             /* Active tab background */
+  --tab-inactive-bg: #141414;           /* Inactive tab background */
+}
+
+/* =========================
+   Tab Color Variables: Light Mode
+   ========================= */
+body.theme-light {
+  --tab-border-color: #DDDDDD;
+  --tab-text-color: #737373;
+  --tab-active-text: #0F1729;
+  --tab-active-border: #0F1729;
+  --tab-active-bg: #FFFFFF;
+  --tab-inactive-bg: #F2F2F2;
+}
+
+/* =========================
+   Tabs Container
+   ========================= */
+.tabs {
+  display: flex;
+  /*border-bottom: 1px solid var(--tab-border-color);*/
+  margin-bottom: 12px;
+  margin-left: 16px;
+  margin-right: 16px;
+  background-color: var(--tab-inactive-bg); /* Uses theme variable */
+  border-radius: 8px;
+  /*transition: border-color 0.3s ease;*/
+  /*box-shadow: 0 0 4px rgba(255, 255, 255, 0.08);*/ /* Dark mode shadow - very subtle white, nearly black */
+}
+
+/* Light mode shadow */
+body.theme-light .tabs {
+  /*box-shadow: 0 0 4px rgba(0, 0, 0, 0.06);*/ /* Light mode shadow - very subtle black, nearly white */
+}
+
+/* =========================
+   Tab & Active Tab Styles
+   ========================= */
+.tab {
+  flex: 1;
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--tab-text-color);
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  border-radius: 6px;
+  background-color: transparent; /* No background for inactive tabs */
+}
+.tab.active {
+  background-color: var(--tab-active-bg); 
+  color: var(--tab-active-text);
+  font-weight: 600;
+  /*box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.06);*/
+}
+
+/* =========================
+   Tab Content Display
+   ========================= */
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}

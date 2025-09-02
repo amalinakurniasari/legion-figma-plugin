@@ -1,0 +1,44 @@
+{
+  "name": "conduit-figma-plugin",
+  "description": "A Figma plugin that integrates with the Model Context Protocol (MCP) to enable AI agents to control Figma",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/code.js",
+  "scripts": {
+    "build": "node build.js",
+    "build:ts": "node build-ts.js",
+    "build:ui": "node direct-build.js",
+    "build:all": "npm run build && npm run build:ui",
+    "watch": "nodemon --watch src --ext js,jsx,ts --exec npm run build",
+    "dev": "npm run watch",
+    "clean": "bash cleanup.sh",
+    "prepare": "npm run build:all"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.3",
+    "nodemon": "^3.0.1",
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist/",
+    "manifest.json",
+    "README.md"
+  ],
+  "keywords": [
+    "figma",
+    "plugin",
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "design",
+    "automation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eonist/conduit-figma-plugin.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

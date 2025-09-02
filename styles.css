@@ -1,0 +1,292 @@
+/**
+ * styles.css
+ * Main stylesheet for plugin UI, including theme variables, layout, header, containers,
+ * form elements, buttons, links, and utility classes.
+ * Supports both dark and light themes.
+ *
+ * Sections:
+ * - Theme variables (dark & light)
+ * - Layout and containers
+ * - Header and logo
+ * - Forms and inputs
+ * - Buttons and links
+ * - Utility classes
+ */
+
+/* =========================
+   Theme Variables: Dark Mode (Default)
+   ========================= */
+:root {
+  --page-bg: #1A1A1A;
+  --plugin-bg: #141414;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E0E0E0;
+  --text-tertiary: #AAAAAA;
+  --input-bg: #2C2C2C;
+  --input-border: #444444;
+  --button-primary-bg: #FFFFFF;
+  --button-primary-text: #1A1A1A;
+  --button-primary-hover-bg: #F0F0F0;
+  --button-secondary-bg: #3C3C3C;
+  --button-secondary-text: #FFFFFF;
+  --button-secondary-hover-bg: #4A4A4A;
+  --button-disabled-bg: #2C2C2C;
+  --button-disabled-text: #666666;
+}
+
+/* =========================
+   Theme Variables: Light Mode
+   ========================= */
+body.theme-light {
+  --page-bg: #F5F5F5;
+  --plugin-bg: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #333333;
+  --text-tertiary: #666666;
+  --input-bg: #F0F0F0;
+  --input-border: #CCCCCC;
+  --button-primary-bg: #1A1F29;
+  --button-primary-text: #FFFFFF;
+  --button-primary-hover-bg: #333333;
+  --button-secondary-bg: #E0E0E0;
+  --button-secondary-text: #1A1A1A;
+  --button-secondary-hover-bg: #D0D0D0;
+  --button-disabled-bg: #E0E0E0;
+  --button-disabled-text: #AAAAAA;
+}
+
+/* =========================
+   Layout & Base Styles
+   ========================= */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 350px;
+  height: 500px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--page-bg);
+  overflow: hidden;
+}
+
+/* =========================
+   Header & Logo
+   ========================= */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  margin-bottom: 12px; /* Restore spacing between header and tabs */
+}
+
+.header > * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header-text {
+  /* Gap is already set on the header, so no margin needed */
+  margin-left: 0;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.header-text p {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: var(--header-text-secondary, #AAAAAA);
+}
+
+.header-logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.header-logo-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   Containers & Layout
+   ========================= */
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 16px 0; /* Remove left padding */
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--plugin-bg);
+}
+
+.plugin-container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 16px 0;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: var(--plugin-bg);
+}
+
+.section {
+  margin-bottom: 12px;
+  padding-left: 16px;
+  padding-right: 16px; /* Add right padding to match left padding */
+}
+
+/* =========================
+   Typography
+   ========================= */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* =========================
+   Forms & Inputs
+   ========================= */
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--text-secondary);
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--text-tertiary);
+}
+
+/* Port connection input specific styling */
+#port {
+  background-color: #1a1a1a;
+  border-color: #2F2F2F;
+}
+
+body.theme-light #port {
+  background-color: #ffffff;
+  border-color: #CCCCCC;
+}
+
+/* =========================
+   Buttons & Button States
+   ========================= */
+button {
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 6px;
+  padding: 10px 16px;
+  border: none;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button.primary:hover:not(:disabled) {
+  background-color: var(--button-primary-hover-bg);
+}
+
+button.secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button.secondary:hover:not(:disabled) {
+  background-color: var(--button-secondary-hover-bg);
+}
+
+button:disabled {
+  background-color: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ensure specific button IDs properly apply theme colors */
+#btn-connect, #btn-disconnect, #btn-copy-channel {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+#btn-connect:hover:not(:disabled),
+#btn-disconnect:hover:not(:disabled),
+#btn-copy-channel:hover:not(:disabled) {
+  background-color: var(--button-primary-hover-bg);
+}
+
+/* Override disabled styles for these specific buttons */
+#btn-connect:disabled, #btn-copy-channel:disabled {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Links & Utility Classes
+   ========================= */
+.link {
+  color: var(--button-primary-bg);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+ol, ul {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-left: 24px;
+}
+
+li {
+  margin-bottom: 8px;
+}

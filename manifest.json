@@ -1,0 +1,25 @@
+{
+  "name": "Legion AI MCP",
+  "id": "1537694382338988868",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": [
+    "figma",
+    "figjam"
+  ],
+  "permissions": ["teamlibrary"],
+  "networkAccess": {
+    "allowedDomains": [
+      "https://google.com",
+      "wss://generator.digitaltelkom.id/socket"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:3055",
+      "ws://localhost:3055",
+      "wss://generator.digitaltelkom.id/socket"
+    ]
+  },
+  "documentAccess": "dynamic-page",
+  "enablePrivatePluginApi": true
+}
